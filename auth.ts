@@ -2,9 +2,10 @@ import NextAuth from 'next-auth';
 import { authConfig } from './auth.config';
 import Credentials from 'next-auth/providers/credentials';
 import Google from "next-auth/providers/google"
+import TikTok from "next-auth/providers/tiktok"
 import { z } from 'zod';
 import type { User } from '@/app/lib/definitions';
-import bcryptjs, { compare } from 'bcryptjs';
+import { compare } from 'bcryptjs';
 import postgres from 'postgres';
 
 
@@ -35,6 +36,9 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
                 },
             },
         }),
+
+        TikTok,
+
         Credentials({
             async authorize(credentials) {
                 const parsedCredentials = z

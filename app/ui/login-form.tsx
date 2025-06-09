@@ -8,7 +8,10 @@ import { useSearchParams } from 'next/navigation';
 import { useActionState } from 'react';
 import { authenticate } from '../lib/action';
 import { signIn } from "next-auth/react"
- 
+import Link from 'next/link';
+import TiktokIcon from '@/app/utils/icons/tiktokIcon';
+import GoogleIcon from '@/app/utils/icons/googleIcon'
+
 
 export default function LoginForm() {
 
@@ -32,7 +35,7 @@ export default function LoginForm() {
             </label>
             <div className="relative">
               <input
-                className="peer block w-full rounded-md border border-gray-200 py-[9px] pl-10 text-sm outline-2 placeholder:text-gray-500"
+                className="peer block w-full rounded-md border border-gray-200 py-[9px] pl-10 text-sm placeholder:text-gray-500"
                 id="email"
                 type="email"
                 name="email"
@@ -51,7 +54,7 @@ export default function LoginForm() {
             </label>
             <div className="relative">
               <input
-                className="peer block w-full rounded-md border border-gray-200 py-[9px] pl-10 text-sm outline-2 placeholder:text-gray-500"
+                className="peer block w-full rounded-md border border-gray-200 py-[9px] pl-10 text-sm placeholder:text-gray-500"
                 id="password"
                 type="password"
                 name="password"
@@ -62,15 +65,6 @@ export default function LoginForm() {
               <KeyIcon className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-gray-500 peer-focus:text-gray-900" />
             </div>
           </div>
-        </div>
-        <div>
-          <h1>Login</h1>
-          <button
-            onClick={() => signIn("google")}
-            className="mt-4 w-full bg-black text-white p-2 rounded-lg"
-          >
-            Sign in with Google
-          </button>
         </div>
         <input type='hidden' name="redirectTo" value={callbackUrl} />
         <Button className="mt-4 w-full" aria-disabled={isPending}>
@@ -89,6 +83,26 @@ export default function LoginForm() {
             )
           }
         </div>
+        <div className='flex flex-col gap-2'>
+          <button
+            onClick={() => signIn("google")}
+            className="peer relative flex items-center justify-center w-full rounded-md border border-gray-200 py-[9px] text-sm text-gray-500 hover:text-gray-800 hover:bg-blue-200 cursor-pointer"
+          >
+            <GoogleIcon className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-gray-500 peer-focus:text-gray-900" />
+            continue with Google
+          </button>
+
+          <Link href={'https://boardev.vercel.app/api/auth/callback/tiktok'}>
+            <button
+              onClick={() => signIn("tiktok")}
+              className="peer relative flex items-center justify-center w-full rounded-md border border-gray-200 py-[9px] text-sm text-gray-500 hover:text-gray-800 hover:bg-blue-200 cursor-pointer">
+              <TiktokIcon
+                className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-gray-500 peer-focus:text-gray-900" />
+              continue with tiktok
+            </button>
+          </Link>
+        </div>
+
       </div>
     </form>
   );
